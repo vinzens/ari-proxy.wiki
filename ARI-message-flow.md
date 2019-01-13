@@ -1,4 +1,6 @@
-# Answer Incoming Call
+# Channel Handling
+## Answer Incoming Call
+
 ```
 participant A
 participant Asterisk
@@ -19,7 +21,7 @@ Asterisk -> Stasis: ARI Event A Channel ChannelHangupRequest
 Asterisk -> A: SIP Bye
 A -> Asterisk: SIP ACK...
 ```
-# Initiate NON staged Call
+## Initiate NON staged Call
 
 ```
 participant B
@@ -39,7 +41,7 @@ Asterisk -> Stasis: Event Dial (DIALSTATUS: ANSWER)
 Asterisk -> Stasis: ARI Event StasisStart (able to modify via ARI from here)
 ```
 
-# Initiate staged Call
+## Initiate staged Call
 
 ```
 participant B
@@ -63,4 +65,14 @@ Asterisk -> Stasis: Event Dial (DIALSTATUS: PROGRESS)
 
 B -> Asterisk: SIP REP 200
 Asterisk -> Stasis: Event Dial (DIALSTATUS: ANSWER)
+```
+
+# Bridge Handling
+## Initiate a Bridge
+```
+participant Asterisk
+participant Stasis
+Stasis -> Asterisk: ARI CMD POST bridges/ (w/ body: type, name, id)
+Asterisk -> Stasis: ARI RSP 200 OK
+Note over Asterisk,Stasis: No Events since no focus/subscription on stasisbus until channel is placed into bridge
 ```
