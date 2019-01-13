@@ -2,17 +2,17 @@
 ```
 A -> Asterisk: Invite
 Asterisk -> A: Try
-Asterisk -> Stasis: Event StasisStart
-Asterisk -> Stasis: Event A Channel ChannelStateChane "Ring"
-Stasis -> Asterisk: CMD POST Channel/ID/answer
+Asterisk -> Stasis: ARI Event StasisStart
+Asterisk -> Stasis: ARI Event A Channel ChannelStateChane "Ring"
+Stasis -> Asterisk: ARI CMD POST Channel/ID/answer
 Asterisk -> A: SIP 200 OK
-Asterisk -> Stasis: CMD 204 OK
-Asterisk -> Stasis: Event A Channel ChannelStateChane "UP"
+Asterisk -> Stasis: ARI RSP 204 OK
+Asterisk -> Stasis: ARI Event A Channel ChannelStateChane "UP"
 A -> Asterisk : SIP ACK
 Note over A,Asterisk: RTP
-Stasis -> Asterisk: CMD DELETE Channel/ID
-Asterisk -> Stasis: CMD 204 OK
-Asterisk -> Stasis: Event A Channel ChannelHangupRequest
+Stasis -> Asterisk: ARI CMD DELETE Channel/ID
+Asterisk -> Stasis: ARI RPS 204 OK
+Asterisk -> Stasis: ARI Event A Channel ChannelHangupRequest
 Asterisk -> A: SIP Bye
 A -> Asterisk: SIP ACK...
 ```
