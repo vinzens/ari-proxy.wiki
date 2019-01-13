@@ -1,5 +1,8 @@
 # Answer Incoming Call
 ```
+participant A
+participant Asterisk
+participant Stasis
 A -> Asterisk: Invite
 Asterisk -> A: Try
 Asterisk -> Stasis: ARI Event StasisStart
