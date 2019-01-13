@@ -1,4 +1,22 @@
-Initiate staged Call
+# Answer Incoming Call
+```
+A -> Asterisk: Invite
+Asterisk -> A: Try
+Asterisk -> Stasis: Event StasisStart
+Asterisk -> Stasis: Event A Channel ChannelStateChane "Ring"
+Stasis -> Asterisk: CMD POST Channel/ID/answer
+Asterisk -> A: SIP 200 OK
+Asterisk -> Stasis: CMD 204 OK
+Asterisk -> Stasis: Event A Channel ChannelStateChane "UP"
+A -> Asterisk : SIP ACK
+Note over A,Asterisk: RTP
+Stasis -> Asterisk: CMD DELETE Channel/ID
+Asterisk -> Stasis: CMD 204 OK
+Asterisk -> Stasis: Event A Channel ChannelHangupRequest
+Asterisk -> A: SIP Bye
+A -> Asterisk: SIP ACK...
+```
+# Initiate staged Call
 
 ```
 participant B
