@@ -16,6 +16,26 @@ Asterisk -> Stasis: Event A Channel ChannelHangupRequest
 Asterisk -> A: SIP Bye
 A -> Asterisk: SIP ACK...
 ```
+# Initiate NON staged Call
+
+```
+participant B
+participant Asterisk
+participant Stasis
+Stasis -> Asterisk: ARI CMD /channel
+Asterisk -> Stasis: ARI RSP 200 OK (w/ ID)
+Asterisk -> B: SIP REQ Invite
+Asterisk -> Stasis: ARI Event Dial (DIALSTATUS: ?)
+B -> Asterisk: SIP REP 100 Try
+B -> Asterisk: SIP REP 180 Ringing
+Asterisk -> Stasis: Event Dial (DIALSTATUS: RINGING)
+B -> Asterisk: SIP REP 183 Progress
+Asterisk -> Stasis: Event Dial (DIALSTATUS: PROGRESS)
+B -> Asterisk: SIP REP 200
+Asterisk -> Stasis: Event Dial (DIALSTATUS: ANSWER)
+Asterisk -> Stasis: ARI Event StasisStart (able to modify via ARI from here)
+```
+
 # Initiate staged Call
 
 ```
