@@ -50,6 +50,7 @@ participant Stasis
 Stasis -> Asterisk: ARI CMD /channel/create
 Asterisk -> Stasis: ARI RSP 200 OK (w/ ID)
 Asterisk -> Stasis: ARI Event StasisStart (able to modify via ARI from here)
+Note over Asterisk,Stasis: If bridge needed, bridge here in order to let bridge forward  SIP 183
 Stasis -> Asterisk: ARI CMD /channel/ID/vaiable
 Asterisk -> Stasis: ARI RSP 204 OK
 Stasis -> Asterisk: ARI CMD /channel/ID/dial
