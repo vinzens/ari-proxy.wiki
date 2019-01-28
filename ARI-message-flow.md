@@ -1,8 +1,8 @@
 # Channel Handling
 ## Answer Incoming Call
+![Incoming Call](https://github.com/vinzens/ari-proxy/wiki/flow_diagramm/basic_call_A_Asterisk.svg)
 
-```
-participant A
+<!-- participant A
 participant Asterisk
 participant Stasis
 A -> Asterisk: Invite
@@ -20,10 +20,11 @@ Asterisk -> Stasis: ARI RPS 204 OK
 Asterisk -> Stasis: ARI Event A Channel ChannelHangupRequest
 Asterisk -> A: SIP Bye
 A -> Asterisk: SIP ACK...
-```
+-->
 ## Initiate NON staged Call
+![Non Staged outgoing Call](https://github.com/vinzens/ari-proxy/wiki/flow_diagramm/basic_call_Asterisk_A_non_staged.svg)
 
-```
+<!--
 participant B
 participant Asterisk
 participant Stasis
@@ -39,11 +40,12 @@ Asterisk -> Stasis: Event Dial (DIALSTATUS: PROGRESS)
 B -> Asterisk: SIP REP 200
 Asterisk -> Stasis: Event Dial (DIALSTATUS: ANSWER)
 Asterisk -> Stasis: ARI Event StasisStart (able to modify via ARI from here)
-```
+-->
 
 ## Initiate staged Call
+![Non Staged outgoing Call](https://github.com/vinzens/ari-proxy/wiki/flow_diagramm/basic_call_Asterisk_A_staged.svg)
 
-```
+<!--
 participant B
 participant Asterisk
 participant Stasis
@@ -66,7 +68,7 @@ Asterisk -> Stasis: Event Dial (DIALSTATUS: PROGRESS)
 
 B -> Asterisk: SIP REP 200
 Asterisk -> Stasis: Event Dial (DIALSTATUS: ANSWER)
-```
+-->
 
 # Bridge Handling
 ## Initiate a Bridge
