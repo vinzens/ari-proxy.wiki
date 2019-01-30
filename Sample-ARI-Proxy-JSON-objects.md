@@ -45,7 +45,7 @@ As you can see, the "payload" content is passed through from Asterisk. There has
 ## Command Channels/create (staged)
 ```
 {
-   "commandId" : "IncomingCallHandling1548072265.0836bcbc2-b660-4f63-8065-b9afc95d8484",
+   "commandId" : "unique-ID-for-this-command",
    "resourceId" : "1548072265.0",
    "ariCommand" : {
       "method" : "POST",
@@ -68,7 +68,7 @@ the **resourceId** in this case is a channel id. It is the resource Id from the 
    "resourceId" : "1548072265.0",
    "commandsTopic" : "trunking-commands-000000000001",
    "type" : "RESPONSE",
-   "commandId" : "IncomingCallHandling1548072265.0836bcbc2-b660-4f63-8065-b9afc95d8484",
+   "commandId" : "unique-ID-for-this-command",
    "payload" : {
       "body" : {
          "dialplan" : {
