@@ -1,7 +1,7 @@
 Welcome to the ari-proxy wiki!
 
 
-for a better understanding we have collected some basic sequence diagrams and sample.
+for a better understanding we have collected some basic sequence diagrams and sample JSON objects.
 
 [Sequence Diagram](https://github.com/vinzens/ari-proxy/wiki/ARI-message-flow)
 
