@@ -60,7 +60,7 @@ As you can see, the "payload" content is passed through from Asterisk. There has
 }
 ```
 the **ariCommand** is Posted as it is to the Asterisk. CommandId is added to the response which gets published on the Kafka and is needed to correlate the Response to it's Request (it becomes more difficult if there are more the one Requests pending)
-the **resourceId** in this case is a channel id. It is the resource Id from the first ever seen Event from Asterisk and it's used as key to find the locally stored routing key for the kafka
+the **resourceId** in this case is a channel id of a call published by the Asterisk on which this call gets created (Alice calls Bob scenario). It is the resource Id from the first ever seen Event from Asterisk and it is used as key to find the locally stored routing key for the kafka. Please have a look into the ARI README.md for clarification
 
 ## Command Response
 ```
