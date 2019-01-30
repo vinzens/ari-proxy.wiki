@@ -53,7 +53,7 @@ As you can see, the "payload" content is passed through from Asterisk. There has
       "body" : {
          "channelId" : "580a3d59-e94a-4dd3-90df-0147b1a25274",
          "callerId" : "00100",
-         "endpoint" : "PJSIP/00101@sipconnect.sipgate.de",
+         "endpoint" : "PJSIP/00101@server",
          "app" : "trunking"
       }
    }
@@ -91,7 +91,7 @@ the **resourceId** in this case is a channel id. It is the resource Id from the 
             "number" : "",
             "name" : ""
          },
-         "name" : "PJSIP/sipconnect.sipgate.de-00000001",
+         "name" : "PJSIP/server-00000001",
          "accountcode" : ""
       },
       "status_code" : 200
